@@ -1,0 +1,80 @@
+{
+    "_comment": "Hardware pricing catalog. In production, this would be replaced by an actual API call.",
+    "items": {
+        "macbook pro m3 max": {
+            "price": 3500.0,
+            "category": "laptop",
+            "description": "MacBook Pro with M3 Max chip"
+        },
+        "macbook pro m3": {
+            "price": 2500.0,
+            "category": "laptop",
+            "description": "MacBook Pro with M3 chip"
+        },
+        "macbook pro": {
+            "price": 2500.0,
+            "category": "laptop",
+            "description": "MacBook Pro (base model)"
+        },
+        "macbook air": {
+            "price": 1200.0,
+            "category": "laptop",
+            "description": "MacBook Air"
+        },
+        "macbook": {
+            "price": 1500.0,
+            "category": "laptop",
+            "description": "MacBook (default)"
+        },
+        "dell xps 15": {
+            "price": 1800.0,
+            "category": "laptop",
+            "description": "Dell XPS 15"
+        },
+        "thinkpad x1 carbon": {
+            "price": 1600.0,
+            "category": "laptop",
+            "description": "Lenovo ThinkPad X1 Carbon"
+        },
+        "monitor 27 inch": {
+            "price": 400.0,
+            "category": "display",
+            "description": "27-inch external monitor"
+        },
+        "monitor 32 inch": {
+            "price": 600.0,
+            "category": "display",
+            "description": "32-inch external monitor"
+        },
+        "keyboard mechanical": {
+            "price": 150.0,
+            "category": "peripheral",
+            "description": "Mechanical keyboard"
+        },
+        "mouse wireless": {
+            "price": 80.0,
+            "category": "peripheral",
+            "description": "Wireless mouse"
+        },
+        "headphones": {
+            "price": 250.0,
+            "category": "peripheral",
+            "description": "Noise-canceling headphones"
+        },
+        "webcam": {
+            "price": 100.0,
+            "category": "peripheral",
+            "description": "HD webcam"
+        },
+        "docking station": {
+            "price": 300.0,
+            "category": "peripheral",
+            "description": "USB-C docking station"
+        }
+    },
+    "fallback_prices": {
+        "laptop": 1500.0,
+        "display": 400.0,
+        "peripheral": 100.0
+    }
+}

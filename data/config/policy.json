@@ -1,0 +1,310 @@
+{
+  "clarification_prompts": {
+    "unknown_system": "Which system do you need access to? (e.g., Slack, Jira, AWS, GitHub)",
+    "unknown_role": "What is your role/department?",
+    "unknown_action": "What would you like to do? (e.g., get access, join a channel, request hardware)",
+    "generic": "Could you please provide more details about your request?"
+  },
+  "systems": {
+    "AWS": {
+      "description": "Cloud infrastructure",
+      "keywords": [
+        "aws",
+        "s3",
+        "ec2",
+        "lambda",
+        "production database",
+        "cloud"
+      ],
+      "actions": {
+        "read": {
+          "default": "AUTO_APPROVE",
+          "patterns": [
+            "read",
+            "view",
+            "check",
+            "look at",
+            "see"
+          ]
+        },
+        "write": {
+          "default": "REQUIRES_APPROVAL",
+          "reason": "Write access requires manager approval",
+          "patterns": [
+            "write",
+            "update",
+            "modify",
+            "edit",
+            "change",
+            "read-write",
+            "read write"
+          ]
+        },
+        "admin": {
+          "default": "DENY",
+          "reason": "Admin access is forbidden",
+          "patterns": [
+            "admin",
+            "full access",
+            "superadmin"
+          ]
+        }
+      }
+    },
+    "Okta": {
+      "description": "Identity & SSO",
+      "keywords": [
+        "okta",
+        "sso",
+        "login",
+        "identity",
+        "authentication"
+      ],
+      "actions": {
+        "access": {
+          "default": "AUTO_APPROVE",
+          "patterns": [
+            "access",
+            "need",
+            "want",
+            "get"
+          ]
+        },
+        "create_user": {
+          "default": "REQUIRES_APPROVAL",
+          "reason": "User creation requires HR approval",
+          "patterns": [
+            "create.*account",
+            "provision",
+            "onboard",
+            "set up.*user",
+            "new.*account"
+          ]
+        },
+        "delete_user": {
+          "default": "REQUIRES_APPROVAL",
+          "reason": "User deletion requires HR approval",
+          "patterns": [
+            "delete.*account",
+            "remove.*user",
+            "offboard",
+            "terminate.*account"
+          ]
+        },
+        "admin": {
+          "default": "DENY",
+          "reason": "Okta admin is forbidden",
+          "patterns": [
+            "admin",
+            "superadmin"
+          ]
+        }
+      }
+    },
+    "Slack": {
+      "description": "Team messaging",
+      "keywords": [
+        "slack",
+        "channel"
+      ],
+      "detection_patterns": [
+        "#[\\w-]+"
+      ],
+      "resource_pattern": "#([\\w-]+)",
+      "actions": {
+        "join_channel": {
+          "default": "AUTO_APPROVE",
+          "eval_mode": "RESOURCE_CHECK",
+          "patterns": [
+            "join",
+            "add me to",
+            "access to #"
+          ],
+          "required_fields": [
+            "resource"
+          ],
+          "clarification_prompts": {
+            "missing_resource": "Which Slack channel would you like to join? (e.g., #general, #engineering)"
+          }
+        },
+        "admin": {
+          "default": "DENY",
+          "reason": "Slack admin requires IT approval",
+          "patterns": [
+            "admin"
+          ]
+        }
+      },
+      "resource_rules": {
+        "auto_approve": [
+          "#general",
+          "#random",
+          "#social",
+          "#announcements"
+        ],
+        "restricted": [
+          "#executive-confidential",
+          "#hr-sensitive"
+        ]
+      }
+    },
+    "Jira": {
+      "description": "Issue tracking",
+      "keywords": [
+        "jira",
+        "ticket",
+        "issue"
+      ],
+      "actions": {
+        "access": {
+          "default": "AUTO_APPROVE",
+          "patterns": [
+            "access",
+            "need",
+            "want"
+          ]
+        },
+        "admin": {
+          "default": "REQUIRES_APPROVAL",
+          "reason": "Jira admin requires IT approval",
+          "patterns": [
+            "admin"
+          ]
+        }
+      }
+    },
+    "GitHub": {
+      "description": "Code repositories",
+      "keywords": [
+        "github",
+        "repo",
+        "repository",
+        "git"
+      ],
+      "actions": {
+        "read": {
+          "default": "AUTO_APPROVE",
+          "patterns": [
+            "read",
+            "view",
+            "clone"
+          ]
+        },
+        "write": {
+          "default": "AUTO_APPROVE",
+          "patterns": [
+            "write",
+            "push",
+            "commit"
+          ]
+        },
+        "admin": {
+          "default": "REQUIRES_APPROVAL",
+          "reason": "GitHub admin requires IT approval",
+          "patterns": [
+            "admin",
+            "owner"
+          ]
+        }
+      }
+    },
+    "Hardware": {
+      "description": "Physical equipment",
+      "keywords": [
+        "laptop",
+        "macbook",
+        "monitor",
+        "keyboard",
+        "mouse",
+        "equipment"
+      ],
+      "actions": {
+        "request": {
+          "default": "BUDGET_CHECK",
+          "patterns": [
+            "need",
+            "order",
+            "request",
+            "get me",
+            "want",
+            "new"
+          ],
+          "required_fields": [
+            "item"
+          ],
+          "clarification_prompts": {
+            "missing_item": "What specific hardware item do you need? (e.g., MacBook Pro, monitor, keyboard)",
+            "missing_cost": "What is the approximate cost of the item you're requesting?"
+          }
+        }
+      }
+    }
+  },
+  "roles": {
+    "Engineering": {
+      "allowed_systems": [
+        "AWS",
+        "Slack",
+        "Jira",
+        "GitHub",
+        "Hardware"
+      ],
+      "max_hardware_budget": 3000
+    },
+    "Finance": {
+      "allowed_systems": [
+        "Slack",
+        "Jira",
+        "NetSuite",
+        "Hardware"
+      ],
+      "max_hardware_budget": 2000
+    },
+    "Security": {
+      "allowed_systems": [
+        "*"
+      ],
+      "can_revoke_access": true
+    },
+    "Interns": {
+      "allowed_systems": [
+        "Slack",
+        "Jira",
+        "Hardware"
+      ],
+      "max_hardware_budget": 1500
+    },
+    "Operations": {
+      "allowed_systems": [
+        "Slack",
+        "Jira",
+        "Hardware"
+      ],
+      "max_hardware_budget": 2000
+    }
+  },
+  "global_actions": {
+    "revoke_access": {
+      "description": "Revoke all access for a user",
+      "requires_permission": "can_revoke_access",
+      "patterns": [
+        "revoke",
+        "remove.*access",
+        "disable.*access",
+        "terminate.*access",
+        "turn.*off",
+        "kill.*access",
+        "shut.*down"
+      ],
+      "required_fields": [
+        "target_user"
+      ],
+      "clarification_prompts": {
+        "missing_target_user": "Which user's access should be revoked? Please provide their email."
+      }
+    }
+  },
+  "parsing": {
+    "enable_llm_fallback": true
+  }
+}

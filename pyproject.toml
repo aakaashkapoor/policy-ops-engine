@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auto-ops-agent"
+version = "0.1.0"
+description = "A policy-driven operations agent for processing access and ops requests"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Policy Ops Team"}
+]
+dependencies = [
+    "pydantic>=2.0",
+    "google-generativeai>=0.3.0",
+    "rapidfuzz>=3.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black",
+    "isort",
+    "flake8",
+    "pytest",
+]
+
+[project.scripts]
+auto-ops-agent = "auto_ops_agent.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
